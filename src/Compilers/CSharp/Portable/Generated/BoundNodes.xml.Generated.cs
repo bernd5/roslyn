@@ -9072,8 +9072,8 @@ namespace Microsoft.CodeAnalysis.CSharp
 
     internal sealed partial class BoundConstCastExpression : BoundExpression
     {
-        public BoundConstCastExpression(SyntaxNode syntax, BoundExpression expression, TypeSymbol? type, bool hasErrors = false)
-            : base(BoundKind.ConstCastExpression, syntax, type, hasErrors || expression.HasErrors())
+        public BoundConstCastExpression(SyntaxNode syntax, bool isInUnsafeRegion, BoundExpression expression, TypeSymbol? type, bool hasErrors = false)
+            : base(BoundKind.ConstCastExpression, syntax, isInUnsafeRegion, type, hasErrors || expression.HasErrors())
         {
 
             RoslynDebug.Assert(expression is object, "Field 'expression' cannot be null (make the type nullable in BoundNodes.xml to remove this check)");
@@ -9090,7 +9090,7 @@ namespace Microsoft.CodeAnalysis.CSharp
         {
             if (expression != this.Expression || !TypeSymbol.Equals(type, this.Type, TypeCompareKind.ConsiderEverything))
             {
-                var result = new BoundConstCastExpression(this.Syntax, expression, type, this.HasErrors);
+                var result = new BoundConstCastExpression(this.Syntax, this.IsInUnsafeRegion, expression, type, this.HasErrors);
                 result.CopyAttributes(this);
                 return result;
             }
@@ -9100,8 +9100,8 @@ namespace Microsoft.CodeAnalysis.CSharp
 
     internal sealed partial class BoundSelfCallingLambdaExpression : BoundExpression
     {
-        public BoundSelfCallingLambdaExpression(SyntaxNode syntax, BoundBlock blockBody, RefKind refKind, TypeSymbol? type, bool hasErrors = false)
-            : base(BoundKind.SelfCallingLambdaExpression, syntax, type, hasErrors || blockBody.HasErrors())
+        public BoundSelfCallingLambdaExpression(SyntaxNode syntax, bool isInUnsafeRegion, BoundBlock blockBody, RefKind refKind, TypeSymbol? type, bool hasErrors = false)
+            : base(BoundKind.SelfCallingLambdaExpression, syntax, isInUnsafeRegion, type, hasErrors || blockBody.HasErrors())
         {
 
             RoslynDebug.Assert(blockBody is object, "Field 'blockBody' cannot be null (make the type nullable in BoundNodes.xml to remove this check)");
@@ -9120,7 +9120,7 @@ namespace Microsoft.CodeAnalysis.CSharp
         {
             if (blockBody != this.BlockBody || refKind != this.RefKind || !TypeSymbol.Equals(type, this.Type, TypeCompareKind.ConsiderEverything))
             {
-                var result = new BoundSelfCallingLambdaExpression(this.Syntax, blockBody, refKind, type, this.HasErrors);
+                var result = new BoundSelfCallingLambdaExpression(this.Syntax, this.IsInUnsafeRegion, blockBody, refKind, type, this.HasErrors);
                 result.CopyAttributes(this);
                 return result;
             }
