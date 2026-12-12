@@ -2728,4 +2728,9 @@
     <Field Name="BlockBody" Type="BoundBlock"/>
     <Field Name="RefKind" Type="RefKind"/>
   </Node>
+  
+  <!-- Wrapper node around unsafe Expression -->
+  <Node Name="BoundUnsafeExpression" Base="BoundExpression">
+    <Field Name="Expression" Type="BoundExpression"/>
+  </Node>
 </Tree>
