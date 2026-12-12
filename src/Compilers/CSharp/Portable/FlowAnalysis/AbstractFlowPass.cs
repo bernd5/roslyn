@@ -1285,6 +1285,12 @@ namespace Microsoft.CodeAnalysis.CSharp
             return null;
         }
 
+        public override BoundNode VisitUnsafeExpression(BoundUnsafeExpression node)
+        {
+            Visit(node.Expression);
+            return null;
+        }
+
         public override BoundNode VisitLocalDeclaration(BoundLocalDeclaration node)
         {
             if (node.InitializerOpt != null)
