@@ -7648,12 +7648,7 @@ namespace Microsoft.CodeAnalysis.CSharp
 
             CheckFeatureAvailability(node.Keyword, MessageID.IDS_FeatureUnsafeEvolution, diagnostics);
 
-            var expression = binder.BindParenthesizedExpression(node.Expression, diagnostics);
-            if (InUnsafeRegion)
-            {
-                return expression;
-            }
-            return new BoundUnsafeExpression(node, false, expression, expression.Type);
+            return binder.BindParenthesizedExpression(node.Expression, diagnostics);
         }
 
         /// <summary>
