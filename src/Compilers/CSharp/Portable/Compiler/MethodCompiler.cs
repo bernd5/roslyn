@@ -1456,13 +1456,14 @@ namespace Microsoft.CodeAnalysis.CSharp
             {
                 return;
             }
+
+            Debug.Assert(_diagnostics.DiagnosticBag != null);
+            Debug.Assert(_moduleBeingBuiltOpt != null);
+
             if (_moduleBeingBuiltOpt.RaiseOnEmitSkeletonMethodInExtension(methodSymbol))
             {
                 return;
             }
-
-            Debug.Assert(_diagnostics.DiagnosticBag != null);
-            Debug.Assert(_moduleBeingBuiltOpt != null);
 
             ILBuilder builder = new ILBuilder(_moduleBeingBuiltOpt, new LocalSlotManager(slotAllocator: null), _diagnostics.DiagnosticBag, OptimizationLevel.Release, areLocalsZeroed: false);
             CSharpSyntaxNode syntax = methodSymbol.GetNonNullSyntaxNode();
