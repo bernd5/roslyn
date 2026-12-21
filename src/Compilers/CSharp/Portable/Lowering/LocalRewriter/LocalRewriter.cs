@@ -1087,6 +1087,9 @@ namespace Microsoft.CodeAnalysis.CSharp
 
                     return true;
 
+                case BoundKind.SpillSequence:
+                    return CanBePassedByReference(((BoundSpillSequence)expr).Value);
+
                 case BoundKind.Sequence:
                     return CanBePassedByReference(((BoundSequence)expr).Value);
 
